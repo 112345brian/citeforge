@@ -1,0 +1,22 @@
+base: [1, p. 3]
+hide year: [1, p. 3]
+hide author: [1, p. 3]
+hide locator: [1]
+hide author, year: [1, p. 3]
+add title: [1, p. 3], “Flies”
+all names: [1]
+long names: [1]
+fewer names: [1]
+brackets: [1, p. 3] | 1, p. 3
+between: [1] / [2, p. 3]
+own format: [2004 — Smith et al., p. 3]
+mixed works: see [2, p. 3], [1, p. 4]
+in text: J. Smith, A. Jones, C. Brown, and D. Lee [1, p. 3]
+through cite: [2]
+neighbours: [2] [1] [2]
+function form: [2, p. 3]
+
+Bibliography
+[1] J. Smith, A. Jones, C. Brown, and D. Lee, “Flies,” J, vol. 1, pp. 300–320, 2004.
+[2] J. Doe, Frogs. P, 1999.
+

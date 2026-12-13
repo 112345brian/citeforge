@@ -1,0 +1,17 @@
+locator: (Doe, 1999, pp. 319–320) | (Smith et al., 2004, Chapter 2) | (Doe, 1999, pp. 319–320) | (Doe, 1999, p. 3)
+suffix: (Doe, 1999, p. 3, emphasis added) | (Doe, 1999, emphasis added) | (Doe, 1999, p. 3, and passim)
+prefix: (see Doe, 1999, p. 3) | (see Doe, 1999)
+suppress: (1999) | (1999, p. 3) | pages: (pp. 319–320)
+several: (Doe, 1999, p. 3; also Smith et al., 2004, Chapter 1) | (see Doe, 1999, p. 3; Smith et al., 2004, p. 4) | (Doe, 1999; Smith et al., 2004)
+in text: Doe (1999) | Doe (1999, p. 33) | Doe (1999, p. 33; also Smith et al., 2004) | Doe (1999, p. 33)
+forms: Doe’s (1999, p. 3) | Doe | 1999 | Doe, 1999, p. 3
+native merging: (Doe, 1999; Smith et al., 2004) | (Doe, 1999, p. 3; Smith et al., 2004) | (Doe, 1999, p. 3; Smith et al., 2004)
+untouched: (Doe, 1999) | Doe | 1999
+footnote: text.1
+
+Bibliography
+Doe, J. (1999). Frogs. P.
+Smith, J., Jones, A., Brown, C., & Lee, D. (2004). Flies. J, 1, 300–320.
+
+  1Explicit (Doe, 1999, p. 3) and Doe (1999, p. 4) here.
+

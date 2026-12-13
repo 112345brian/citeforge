@@ -1,0 +1,21 @@
+plain:1
+locator:2 |3
+pandoc:4 |5 |6 |7
+in text: J. Doe8 | J. Doe’s9
+tuned:10
+
+Bibliography
+J. Doe (1999). Frogs.
+J. Smith, A. Jones, C. Brown, and D. Lee (2004). Flies. J 1: 300–320.
+
+  1J. Doe, Frogs; J. Smith et al., Flies.
+  2J. Smith et al., Flies, 319–320.
+  3J. Smith et al., Flies, chap. 2.
+  4see J. Doe, Frogs, 3.
+  5Frogs, 3.
+  6Frogs, 3.
+  7J. Doe, Frogs, 3; also J. Smith et al., Flies, chap. 1.
+  8Frogs, 3.
+  9Frogs.
+  10J. Smith et al., Flies, 3.
+

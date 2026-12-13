@@ -1,0 +1,43 @@
+base:1
+hide year:2
+hide author:3
+hide locator:4
+hide author, year:5
+add title:6
+all names:7
+long names:8
+fewer names:9
+brackets:10 |11
+between:12
+own format:13
+mixed works:14
+in text: Smith, Jones, Brown, and Lee15
+through cite:16
+neighbours:171819
+function form:20
+
+Bibliography
+Doe, Jane. Frogs. P, 1999.
+Smith, John, Amy Jones, Carl Brown, and Dan Lee. “Flies.” J 1 (2004): 300–320.
+
+  1John Smith et al., “Flies,” J 1 (2004): 3.
+  2Smith et al., “Flies,” 3.
+  3“Flies,” 3.
+  4Smith et al., “Flies”.
+  5“Flies,” 3.
+  6Smith et al., “Flies,” 3, “Flies”.
+  7Smith, Jones, Brown, and Lee, “Flies”.
+  8John Smith, Amy Jones, Carl Brown, & Dan Lee, “Flies”.
+  9Smith et al., “Flies”.
+  10[Smith et al., “Flies,” 3]
+  11Smith et al., “Flies,” 3
+  12Jane Doe, Frogs (P, 1999), 3 / Smith et al., “Flies”.
+  132004 — Smith et al., p. 3.
+  14see Doe, Frogs, 3; Smith et al., “Flies,” 4.
+  15“Flies,” 3.
+  16Doe, Frogs.
+  17Doe, Frogs.
+  18Smith et al., “Flies”.
+  19Doe, Frogs.
+  20Doe, Frogs, 3.
+

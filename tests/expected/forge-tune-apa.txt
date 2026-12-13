@@ -1,0 +1,22 @@
+base: (Smith et al., 2004, p. 3)
+hide year: (Smith et al., p. 3)
+hide author: (2004, p. 3)
+hide locator: (Smith et al., 2004)
+hide author, year: (p. 3)
+add title: (Smith et al., 2004, p. 3, “Flies”)
+all names: (Smith, Jones, Brown, & Lee, 2004)
+long names: (John Smith, Amy Jones, Carl Brown, & Dan Lee, 2004)
+fewer names: (Smith et al., 2004)
+brackets: [Smith et al., 2004, p. 3] | Smith et al., 2004, p. 3
+between: (Doe, 1999, p. 3 / Smith et al., 2004)
+own format: (2004 — Smith et al., p. 3)
+mixed works: (see Doe, 1999, p. 3; Smith et al., p. 4)
+in text: Smith, Jones, Brown, & Lee (2004, p. 3)
+through cite: (Doe)
+neighbours: (Doe, 1999) (Smith et al.) (Doe, 1999)
+function form: (Doe, p. 3)
+
+Bibliography
+Doe, J. (1999). Frogs. P.
+Smith, J., Jones, A., Brown, C., & Lee, D. (2004). Flies. J, 1, 300–320.
+

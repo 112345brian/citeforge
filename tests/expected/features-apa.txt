@@ -1,0 +1,18 @@
+A (see Smith et al., 2004, pp. 319–320 and passim; also Doe, 1999a, Chapter 1).
+B Doe (1999a, pp. 319–320) says. C (2004, pp. 1234–1239). D Smith et al. (2004) says.
+E (Doe, 1999a; Smith et al., 2004). F (Smith et al., 2004, pp. 101–108; Doe, 1999a, ii, A, x). G (Doe, 1999a, Section 3; Doe, 1999b, pp. 4–6, 9)
+H.1
+I (pp. 319–320) J Doe’s (1999a, p. 3) K Doe, 1999a, p. 3 L (Url, 2002, p. 2) M Key (2001, p. 2; also Dot, 2003) N (Key, 2001, p. 7)
+O 1999 P Doe Q (cf. Doe, 1999a, p. 12 emphasis added; Smith et al., 2004) R (Doe, 1999a, 99 years later) S (Doe, 1999a; Smith et al., 2004) T (Doe,
+1999a) (2004)
+
+Bibliography
+Doe, J. (1999a). Frogs. P.
+Doe, J. (1999b). Toads. P.
+Dot, C. (2003). Dot. P.
+Key, A. (2001). Colon. P.
+Smith, J., Jones, A., Brown, C., & Lee, D. (2004). Flies. J, 1, 300–320.
+Url, B. (2002). Url. P.
+
+  1Explicit (Doe, 1999a, p. 3) and Doe (1999a, p. 4) here.
+

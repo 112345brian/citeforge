@@ -1,0 +1,17 @@
+locator: [1, pp. 319–320] | [2, Ch. 2] | [1, pp. 319–320] | [1, p. 3]
+suffix: [1, p. 3, emphasis added] | [1, emphasis added] | [1, p. 3, and passim]
+prefix: see [1, p. 3] | see [1]
+suppress: [1] | [1, p. 3] | pages: [1, pp. 319–320]
+several: [1, p. 3], also [2, Ch. 1] | see [1, p. 3], [2, p. 4] | [1], [2]
+in text: J. Doe [1] | J. Doe [1, p. 33] | J. Doe [1, p. 33], also [2] | J. Doe [1, p. 33]
+forms: J. Doe’s [1, p. 3] | J. Doe | 1999 | [1, p. 3]
+native merging: [1], [2] | [1, p. 3], [2] | [1, p. 3], [2]
+untouched: [1] | J. Doe | 1999
+footnote: text.1
+
+Bibliography
+[1] J. Doe, Frogs. P, 1999.
+[2] J. Smith, A. Jones, C. Brown, and D. Lee, “Flies,” J, vol. 1, pp. 300–320, 2004.
+
+  1Explicit [1, p. 3] and J. Doe [1, p. 4] here.
+

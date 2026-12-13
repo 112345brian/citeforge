@@ -1,0 +1,20 @@
+1. Heading
+bare: Jane Doe1 | two: Doe2 John Smith et al.3 | empty:4 | group:5
+unchanged:6 | Doe7 |8 |9 | 1999 | Section 1 | Figure 1
+                                                                                     x
+                                                                                 Figure 1: c
+
+Bibliography
+Doe, Jane. Frogs. P, 1999.
+Smith, John, Amy Jones, Carl Brown, and Dan Lee. “Flies.” J 1 (2004): 300–320.
+
+  1Frogs.
+  2Frogs.
+  3“Flies”.
+  4Doe, Frogs.
+  5Doe, Frogs; Smith et al., “Flies”.
+  6Doe, Frogs, 3.
+  7Frogs, 3.
+  8Frogs.
+  9Doe, Frogs.
+

@@ -1,0 +1,35 @@
+A1.
+B Doe2 says. C3. D Smith et al.4 says.
+E5. F6. G7
+H.8
+I9 J Doe’s10 K11 L12 M Ann Key13 N14
+O 1999 P Doe Q15 R16 S17 T1819
+
+Bibliography
+Doe, Jane. Frogs. P, 1999.
+Doe, Jane. Toads. P, 1999.
+Dot, Cy. Dot. P, 2003.
+Key, Ann. Colon. P, 2001.
+Smith, John, Amy Jones, Carl Brown, and Dan Lee. “Flies.” J 1 (2004): 300–320.
+Url, Bo. Url. P, 2002.
+
+  1see John Smith et al., “Flies,” J 1 (2004): 319–20 and passim; also Jane Doe, Frogs (P, 1999), chap. 1.
+  2Frogs, 319–20.
+  3“Flies,” 1234–39.
+  4“Flies”.
+  5Doe, Frogs; Smith et al., “Flies”.
+  6Smith et al., “Flies,” 101–8; Doe, Frogs, ii, A, x.
+  7Doe, Frogs, sec. 3; Jane Doe, Toads (P, 1999), 4–6, 9.
+  8Explicit (Doe, Frogs, 3) and Doe, Frogs, 4 here.
+  9“Flies,” 319–20.
+  10Frogs, 3.
+  11Doe, Frogs, 3
+  12Bo Url, Url (P, 2002), 2.
+  13Colon, 2; also Cy Dot, Dot (P, 2003).
+  14Key, Colon, 7.
+  15cf. Doe, Frogs, 12 emphasis added; Smith et al., “Flies”.
+  16Doe, Frogs, 99 years later.
+  17Doe, Frogs; Smith et al., “Flies”.
+  18Doe, Frogs.
+  19“Flies”.
+

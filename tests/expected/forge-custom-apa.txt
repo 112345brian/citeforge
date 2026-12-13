@@ -1,0 +1,10 @@
+plain: (Doe, 1999; Smith et al., 2004)
+locator: (Smith et al., 2004: pp. 319–20) | (Smith et al., 2004: chap. 2)
+pandoc: (see Doe, 1999: p. 3) | (1999: p. 3) | (p. 3) | (Doe, 1999: p. 3; also Smith et al., 2004: chap. 1)
+in text: Doe (1999: p. 3) | Doe’s (1999)
+tuned: (Smith et al.: p. 3)
+
+Bibliography
+J. Doe (1999). Frogs.
+J. Smith, A. Jones, C. Brown, and D. Lee (2004). Flies. J 1: 300–320.
+

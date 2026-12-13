@@ -1,0 +1,10 @@
+1. Heading
+bare: Doe (1999) | two: Doe (1999) Smith et al. (2004) | empty: (Doe 1999) | group: (Doe 1999; Smith et al. 2004)
+unchanged: (Doe 1999, 3) | Doe (1999, 3) | (1999) | (Doe 1999) | 1999 | Section 1 | Figure 1
+                                                                                                   x
+                                                                                               Figure 1: c
+
+Bibliography
+Doe, Jane. 1999. Frogs. P.
+Smith, John, Amy Jones, Carl Brown, and Dan Lee. 2004. “Flies.” J 1: 300–320.
+

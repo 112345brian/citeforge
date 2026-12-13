@@ -1,0 +1,30 @@
+prefixes: J. Doe [1] | J. Doe [1, p. 64] | J. Doe’s [1] | J. Doe’s | J. Doe | 1999 | D. Lewis’ [2] | D. Lewis’ | J. Smith, A. Jones, C. Brown, and D. Lee’s
+custom: (see the whole of J. Doe, chapter two) | custom b
+spelled out: J. Doe [1, p. 3] | J. Doe’s [1, p. 3] | J. Doe’s | J. Doe | 1999 | [1, p. 3] | [1, pp. 319–320]
+no colon: J. Doe’s | 1999 | J. Doe | J. Doe [1] | J. Doe [1, p. 3] | J. Doe’s [1] | custom b | J. Doe | 1999 | (see the whole of J. Doe, )
+dash: J. Doe | J. Doe | suppressed: [1] | [1, p. 3]
+capital: T. van Dijk, A. de Vries, and C. Berg [4] | T. van Dijk, A. de Vries, and C. Berg [4, p. 3] | T. van Dijk, A. de Vries, and C. Berg [4, p. 3] | T. van Dijk, A. de Vries, and C. Berg’s | T. van Dijk,
+A. de Vries, and C. Berg | T. van Dijk, A. de Vries, and C. Berg | T. van Dijk, A. de Vries, and C. Berg’s [4] | T. van Dijk, A. de Vries, and C. Berg’s [4] | T. van Dijk, A. de Vries, and C. Berg’s [4, p.
+3] | Bell hooks | Bell hooks [5] | J. Doe [1]
+lowercase: T. van Dijk, A. de Vries, and C. Berg [4] | T. van Dijk, A. de Vries, and C. Berg’s | T. van Dijk, A. de Vries, and C. Berg | T. van Dijk, A. de Vries, and C. Berg’s [4] | [4] | bell hooks
+untouched by it: [1, ^] | [1, ^y]
+titles: “A Very Long Title About Frogs and Their Ponds” | “Frog Ponds” | “Frog Ponds” | Frogs | Discourse
+fields: Journal of Ponds | 12 | 3 | 5–9 | 10.1/x | https://example.org/a | Ponds. | A note
+more: Reed | Oslo | 2 | Wet Books | 123 | 456 | Ann Roe | Bo Poe | Journal of Ponds | Reed
+missing and neighbours: [no journal] | “A Very Long Title About Frogs and Their Ponds” [1]
+quoted: [1, p. 3, 4, and 8, but not 5] | J. Doe [1, p. 3, but not 5] | [1, see the appendix] | J. Doe [1, throughout]
+quotes kept: [1, “the original position”] | [1, see “x”] | [1, “a” and “b”] | [1, all of it] | [1, all of it]
+not forms: [1, a] | [1, passim] | [1, sic] | [1, p. 3]
+apostrophe: J. Doe’s [1] | J. Doe’s [1, p. 3] | J. Doe’s [1, p. 3] | J. Doe’s [1] | D. Lewis’ [2] | J. Doe’s [1] | [1, ‘see @’] | J. Doe’s [1], also [3]
+functions: [1] | [1, p. 64] | J. Doe’s [1] | D. Lewis’ | J. Doe’s [1, p. 3] | D. Lewis’s [2]
+german: J. Does [1] | D. Lewis’ | J. Does [1]
+swedish: J. Does | D. Lewis
+
+Referenser
+[1] J. Doe, Frogs. P, 1999.
+[2] D. Lewis, Plurality. P, 1986.
+[3] J. Smith, A. Jones, C. Brown, och D. Lee, ”Flies”, J, vol. 1, s. 300–320, 2004.
+[4] T. van Dijk, A. de Vries, och C. Berg, Discourse. P, 1999.
+[5] bell hooks, Love. P, 2000.
+[6] A. Ng, ”A Very Long Title About Frogs and Their Ponds”, Journal of Ponds, vol. 12, nr 3, s. 5–9, 2010, doi: 10.1/x.
+

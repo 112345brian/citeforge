@@ -1,0 +1,2 @@
+Test styles are from the CSL project (https://github.com/citation-style-language/styles),
+licensed CC BY-SA 3.0. See the <rights> element in each file.

@@ -1,0 +1,6 @@
+set: “A Very Long Title About Frogs and Their Ponds” | “Frog Ponds” | “Frogs”
+
+Bibliography
+Doe, Jane. Frogs. P, 1999.
+Ng, Amy. “A Very Long Title About Frogs and Their Ponds.” Translated by Bo Poe. Journal of Ponds (Oslo), Wet Books, vol. 12, no. 3 (2010): 5–9. https://doi.org/10.1/x.
+

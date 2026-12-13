@@ -1,0 +1,29 @@
+prefixes: Doe (1999a) | Doe (1999a, 64) | Doe’s (1999a) | Doe’s | Doe | 1999 | Lewis’ (1986) | Lewis’ | Smith et al.’s
+custom: (see the whole of Doe, chapter two) | custom b
+spelled out: Doe (1999a, 3) | Doe’s (1999a, 3) | Doe’s | Doe | 1999 | Doe 1999a, 3 | (319–20)
+no colon: Doe’s | 1999 | Doe | Doe (1999a) | Doe (1999a, 3) | Doe’s (1999a) | custom b | Doe | 1999 | (see the whole of Doe, )
+dash: Doe | Doe | suppressed: (1999a) | (1999a, 3)
+capital: Dijk, Vries, and Berg (1999b) | Dijk, Vries, and Berg (1999b, 3) | Dijk, Vries, and Berg (1999b, 3) | Dijk, Vries, and Berg’s | Dijk, Vries, and Berg | Dijk, Vries, and Berg | Dijk, Vries, and
+Berg’s (1999b) | Dijk, Vries, and Berg’s (1999b) | Dijk, Vries, and Berg’s (1999b, 3) | Bell hooks | Bell hooks (2000) | Doe (1999a)
+lowercase: Dijk, Vries, and Berg (1999b) | Dijk, Vries, and Berg’s | Dijk, Vries, and Berg | Dijk, Vries, and Berg’s (1999b) | (Dijk, Vries, and Berg 1999b) | bell hooks
+untouched by it: (Doe 1999a, ^) | (Doe 1999a, ^y)
+titles: “A Very Long Title About Frogs and Their Ponds” | “Frog Ponds” | “Frog Ponds” | Frogs | Discourse
+fields: Journal of Ponds | 12 | 3 | 5–9 | 10.1/x | https://example.org/a | Ponds. | A note
+more: Reed | Oslo | 2 | Wet Books | 123 | 456 | Ann Roe | Bo Poe | Journal of Ponds | Reed
+missing and neighbours: [no journal] | “A Very Long Title About Frogs and Their Ponds” (Doe 1999a)
+quoted: (Doe 1999a, p. 3, 4, and 8, but not 5) | Doe (1999a, p. 3, but not 5) | (Doe 1999a, see the appendix) | Doe (1999a, throughout)
+quotes kept: (Doe 1999a, “the original position”) | (Doe 1999a, see “x”) | (Doe 1999a, “a” and “b”) | (Doe 1999a, all of it) | (Doe 1999a, all of it)
+not forms: (Doe 1999a, a) | (Doe 1999a, passim) | (Doe 1999a, sic) | (Doe 1999a, 3)
+apostrophe: Doe’s (1999a) | Doe’s (1999a, 3) | Doe’s (1999a, 3) | Doe’s (1999a) | Lewis’ (1986) | Doe’s (1999a) | (Doe 1999a, ‘see @’) | Doe’s (1999a; also Smith et al. 2004)
+functions: Doe 1999a | Doe 1999a, 64 | Doe’s (1999a) | Lewis’ | Doe’s (1999a, 3) | Lewis’s (1986)
+german: Does (1999a) | Lewis’ | Does (1999a)
+swedish: Does | Lewis
+
+Referenser
+bell hooks. 2000. Love. P.
+Dijk, Teun van, Anna de Vries, och Carl Berg. 1999b. Discourse. P.
+Doe, Jane. 1999a. Frogs. P.
+Lewis, David. 1986. Plurality. P.
+Ng, Amy. 2010. ”A Very Long Title About Frogs and Their Ponds” red. Ann Roe. Journal of Ponds 12(3): 5–9. doi:10.1/x.
+Smith, John, Amy Jones, Carl Brown, och Dan Lee. 2004. ”Flies”. J 1: 300–320.
+

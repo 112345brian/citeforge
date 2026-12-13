@@ -1,0 +1,10 @@
+1. Heading
+bare: J. Doe [1] | two: J. Doe [1] J. Smith, A. Jones, C. Brown, and D. Lee [2] | empty: [1] | group: [1], [2]
+unchanged: [1, p. 3] | J. Doe [1, p. 3] | [1] | [1] | 1999 | Section 1 | Figure 1
+                                                                                                     x
+                                                                                                 Figure 1: c
+
+Bibliography
+[1] J. Doe, Frogs. P, 1999.
+[2] J. Smith, A. Jones, C. Brown, and D. Lee, “Flies,” J, vol. 1, pp. 300–320, 2004.
+

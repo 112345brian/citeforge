@@ -1,0 +1,17 @@
+locator:1 |2 |1 |1
+suffix:1 |1 |1
+prefix: see 1 | see 1
+suppress:1 |1 | pages:1
+several: 1,also 2 | see 1,2 |1,2
+in text: Doe, J.1 | Doe, J.1 | Doe, J.1,also 2 | Doe, J.1
+forms: Doe, J.’s1 | Doe, J. | 1999 | 1
+native merging:1,2 |1,2 |1,2
+untouched:1 | Doe, J. | 1999
+footnote: text.1
+
+Bibliography
+1. Doe, J. Frogs. (P, 1999).
+2. Smith, J., Jones, A., Brown, C. & Lee, D. Flies. J 1, 300–320 (2004).
+
+   1Explicit1 and Doe, J.1 here.
+

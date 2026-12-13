@@ -1,0 +1,6 @@
+set: “A Very Long Title About Frogs and Their Ponds” | “Frog Ponds” | “Frogs”
+
+Bibliography
+[1] A. Ng, “A Very Long Title About Frogs and Their Ponds,” Journal of Ponds, vol. 12, no. 3, pp. 5–9, 2010, doi: 10.1/x.
+[2] J. Doe, Frogs. P, 1999.
+
