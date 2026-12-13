@@ -190,6 +190,18 @@ possessives and the `cite-genitive` / `cite-bare` names were inspired by
 [citesugar](https://typst.app/universe/package/citesugar/) by Arkady Shaldov.
 citeforge is written independently and does not depend on it.
 
+## Empty brackets
+
+`empty:` sets what `@key[]` prints.
+
+```typ no-run
+#show: citeforge.with(empty: "a")
+@doe99[] wrote it @doe99[p. 3].   // the name, then an ordinary citation
+```
+
+It takes a form name (`"a"`, `"y"`, `"p"`, `"ps"`, `"b"`) or one of your
+`forms:`. Without it, `@key[]` is the plain citation.
+
 ## Limits
 
 - A title, field or year on its own counts as a citation, so in a note style it

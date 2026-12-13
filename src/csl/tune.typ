@@ -102,6 +102,7 @@
   let macros = (:)
   for m in elements(root, "macro") { macros.insert(m.attrs.name, m) }
   let citation = child(root, "citation")
+  if "author" in options.at("hide", default: ()) { citation = csl.without-year-suffix(citation) }
   let layout = child(citation, "layout")
 
   let hidden = options.at("hide", default: ())

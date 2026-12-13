@@ -1,0 +1,9 @@
+empty: J. Doe | plain: [1] | page: [1, p. 3]
+hidden authors: [2, p. 3] [3, p. 3] | [2, p. 3] | [2], [3]
+year: 1999 | bare: J. Doe [1]
+
+Bibliography
+[1] J. Doe, Frogs. P, 1999.
+[2] S. Kapoor, Recommendations. P, 2024.
+[3] Y. Deng, Identifying. P, 2024.
+

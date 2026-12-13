@@ -1,0 +1,9 @@
+empty: Doe | plain: (Doe 1999) | page: (Doe 1999, 3)
+hidden authors: (2024, 3) (2024, 3) | (3) | (Deng 2024; Kapoor 2024)
+year: 1999 | bare: Doe (1999)
+
+Bibliography
+Deng, Yu. 2024. Identifying. P.
+Doe, Jane. 1999. Frogs. P.
+Kapoor, Sam. 2024. Recommendations. P.
+
