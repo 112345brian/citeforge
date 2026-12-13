@@ -8,19 +8,34 @@
 #import "../rules/works.typ": settle, pick, item-settings, citation-settings
 #import "../csl/tune.typ": transform
 
-// The name rules work on text, so match it inside the rendered citation.
-#let suffixing(ending) = name => {
-  show regex("(?s).+"): it => {
-    let added = ending(it.text.trim())
-    if added == none { it } else { [#it#added] }
+// A name may be several pieces of text (small caps, a plain "and"), so each
+// piece is counted to find the first and the last one.
+#let pieces = counter("citeforge:name")
+#let name-end = <citeforge:name-end>
+
+#let each-piece(name, change) = {
+  pieces.update(0)
+  {
+    show regex("(?s).*\\S"): it => {
+      pieces.step()
+      context change(it, pieces.get().first())
+    }
+    name
   }
-  name
+  [#metadata(none)#name-end]
 }
 
-#let capital(name) = {
-  show regex("^\\p{Ll}[\\p{L}’'-]*"): it => [#capitalized(it.text)]
-  name
-}
+// The name rules work on text, so match it inside the rendered citation.
+#let suffixing(ending) = name => each-piece(name, (it, at) => {
+  let end = query(selector(name-end).after(here())).first().location()
+  let added = if at == pieces.at(end).first() { ending(it.text.trim()) }
+  if added == none { it } else { [#it#added] }
+})
+
+#let capital(name) = each-piece(name, (it, at) => {
+  let word = if at == 1 { it.text.match(regex("^\\p{Ll}[\\p{L}’'-]*")) }
+  if word == none { it } else { [#capitalized(word.text)#it.text.slice(word.end)] }
+})
 
 // The possessive for the document's language. Must be called in context.
 #let possessive-of(genitives) = {
@@ -45,10 +60,27 @@
     form = "normal"
   }
   if form == "p" { form = "in-text" }
-  if form == "a" or form == "y" {
+  let first = items.first()
+  let text-after = (first.locator, first.prefix, first.suffix, first.at("tail", default: none))
+  if form in ("a", "y", "as") {
+    // These print one name or year, so anything else would be lost.
+    assert(
+      items.len() == 1 and text-after.all(v => v == none),
+      message: "citeforge: this form prints only the name or year; drop the other text, or use `p:`",
+    )
+  }
+  let hides-year = "year" in first.options.at("hide", default: ())
+  if form == "a" or form == "y" or (
+    // Author-date prose with the year hidden would leave empty parentheses.
+    form in ("in-text", "ps") and items.len() == 1 and text-after.all(v => v == none) and hides-year
+      and style-kind(source).by-author
+  ) {
+    let possessed = form == "ps"
+    if form != "y" { form = "a" }
     let kind = if form == "a" { "author" } else { "year" }
     let alone = cite(label(items.first().key), form: kind)
     if wants-capital { alone = capital(alone) }
+    if possessed { alone = possessive-of(genitives)(alone) }
     return (content: [#h(0pt)#alone#h(0pt)])
   }
 

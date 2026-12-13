@@ -156,7 +156,16 @@
     compile((part.year(),))
   })
   if added.len() > 0 {
-    layout.children = (element("group", attrs: (delimiter: ", "), children: layout.children + added),)
+    let join(children) = (element("group", attrs: (delimiter: ", "), children: children + added),)
+    // Add inside the brackets a style such as IEEE puts on a group.
+    let only = layout.children.filter(c => type(c) == dictionary)
+    if only.len() == 1 and only.first().tag == "group" and "prefix" in only.first().attrs {
+      let group = only.first()
+      group.children = join(group.children)
+      layout.children = (group,)
+    } else {
+      layout.children = join(layout.children)
+    }
   }
 
   // Some styles (IEEE) put the brackets on a group inside the layout.

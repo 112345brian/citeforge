@@ -9,7 +9,7 @@
 #import core: nocite
 #import "src/typst/markup.typ": shorthand
 #import "src/typst/extension.typ": extension-with
-#import "src/typst/functions.typ": cite-bare, cite-genitive, cite-prose-genitive, cite-author-genitive, pc, pct, pc-bare, pc-possessive, pc-author, pc-year, item, pc-items
+#import "src/typst/functions.typ": cite-bare, cite-genitive, cite-prose-genitive, cite-author-genitive, pc, pct, pc-bare, pc-possessive, pc-author, pc-year, item, pc-items, setup-genitives
 #import "src/csl/tune.typ": tune
 #import "src/csl/spec.typ": custom-style, part
 
@@ -29,6 +29,7 @@
   core.smooth-pandoc(labels: labels, extension: extension-with(genitives), bare: bare, {
     // Declared here so that it runs before the built-in syntax.
     show cite: it => shorthand(it, forms: forms, titles: titles)
+    setup-genitives.update(genitives)
     body
   })
 }

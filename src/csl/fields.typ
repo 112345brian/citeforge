@@ -8,15 +8,16 @@
 
 #let element = csl.element
 
-// BibTeX name (or CSL's own) to CSL variable.
+// BibTeX name (or CSL's own) to CSL variables, tried in order. Typst passes a
+// school, institution or organization as `authority`.
 #let variables = (
-  publisher: "publisher", institution: "publisher", school: "publisher",
-  organization: "publisher",
+  publisher: ("publisher", "authority"), institution: ("authority", "publisher"),
+  school: ("authority", "publisher"), organization: ("authority", "publisher"),
   address: "publisher-place", location: "publisher-place",
   journal: "container-title", journaltitle: "container-title",
   booktitle: "container-title",
   series: "collection-title",
-  volume: "volume", number: "issue", issue: "issue", edition: "edition",
+  volume: "volume", number: ("number", "issue"), issue: ("issue", "number"), edition: "edition",
   chapter: "chapter-number", "page-range": "page",
   doi: "DOI", url: "URL", isbn: "ISBN", issn: "ISSN",
   note: "note", abstract: "abstract",
@@ -51,8 +52,9 @@
 
 #let wanted-node(name, look) = {
   if name in titles { return title-parts(name != "title", look) }
-  let variable = if name in people { name } else { variables.at(name) }
-  let shown = if name in people {
+  let chain = if name in people { (name,) } else { variables.at(name) }
+  if type(chain) == str { chain = (chain,) }
+  let shown(variable) = if name in people {
     element("names", attrs: (variable: variable), children: (
       element("name", attrs: ("and": "text", delimiter: ", ")),
     ))
@@ -60,10 +62,13 @@
     element("text", attrs: (variable: variable))
   }
   // Say so rather than print nothing when the entry has no such value.
-  element("choose", children: (
-    element("if", attrs: (variable: variable), children: (shown,)),
-    element("else", children: (element("text", attrs: (value: "[no " + name + "]")),)),
+  let branches = chain.enumerate().map(((i, variable)) => element(
+    if i == 0 { "if" } else { "else-if" },
+    attrs: (variable: variable),
+    children: (shown(variable),),
   ))
+  branches.push(element("else", children: (element("text", attrs: (value: "[no " + name + "]")),)))
+  element("choose", children: branches)
 }
 
 /// A style whose citations print only `name`, in running text.

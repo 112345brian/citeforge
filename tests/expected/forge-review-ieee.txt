@@ -1,0 +1,19 @@
+quoted: J. Doe [1, but not 5] | [1, compare @ with this] | [1, one; see [2] two] | [1, nope: “as quoted”] | (see J. Doe, p. 3)
+tune first: J. Doe [1, p. 3] | J. Doe’s [1] | J. Doe | [1, p. 3 only] | [1], [2]
+tune add: [1, p. 3, Frogs] | no year: J. Doe [1]
+fields: MIT | A Thesis | Bell Labs | 7 | ACM | “A Manual” | [no organization]
+whole name: T. van Dijk, A. de Vries, and C. Berg’s [7] | J. Smith, A. Jones, C. Brown, and D. Lee’s | Bell hooks
+norwegian: J. Does
+german: J. Smith, A. Jones, C. Brown, und D. Lee | T. van Dijk, A. de Vries, und C. Bergs
+own rule: de J. Doe [1] | de J. Doe [1]
+
+Bibliographie
+[1] J. Doe, Frogs. P, 1999.
+[2] J. Smith, A. Jones, C. Brown, et D. Lee, « Flies », J, vol. 1, p. 300‑320, 2004.
+[3] L. Kim, « A Thesis », 2001.
+[4] A. Kim, « A Report », technical report 7, 2002.
+[5] B. Kim, « A Manual ». 2003.
+[6] C. Kim, « A Paper », in Proc, 2004.
+[7] T. van Dijk, A. de Vries, et C. Berg, Discourse. P, 1999.
+[8] bell hooks, Love. P, 2000.
+

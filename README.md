@@ -97,7 +97,8 @@ work too. A value the entry lacks prints as `[no journal]`, so it cannot go
 missing unnoticed. `@a[page-range]` is the entry's own page range; `@a[only: 3]` (with
 a colon) is a locator-only citation.
 
-Titles are italic for books and other whole works and quoted otherwise. To
+Titles are italic for books, reports, theses, films, songs, manuscripts and web
+pages, and quoted otherwise. To
 choose one look for the whole document:
 
 ```typ no-run
@@ -191,9 +192,15 @@ citeforge is written independently and does not depend on it.
 
 ## Limits
 
+- A title, field or year on its own counts as a citation, so in a note style it
+  takes the place of the work's first full note.
+- `a`, `y` and `s` print only a name or year and reject other text.
+- Typst does not pass a conference paper's `organization` to styles, so
+  `@x[organization]` prints "[no organization]" for `@inproceedings`.
 - Everything in smooth-pandoc's limits applies.
-- `hide`, `add`, `names`, `brackets` and `format` need a CSL file or
-  `custom-style`, not a built-in style name.
+- `hide`, `add`, `names`, `brackets`, `format`, `[title]` and other fields,
+  `'s`, `ps:`, `b:`, `only:` and `^p` need a CSL file or `custom-style`, not a
+  built-in style name.
 - A numeric style shows a number, so hiding author or year changes nothing.
 - `add:` can repeat something a style already prints (Chicago notes already
   has the title). Added authors and years use a plain format; an added title
@@ -221,4 +228,5 @@ Dependencies point inward.
 sh tests/run.sh
 ```
 
-It expects smooth-pandoc in `https://github.com/112345brian/smooth-pandoc`, or set `SMOOTH_PANDOC`.
+It expects [smooth-pandoc](https://github.com/112345brian/smooth-pandoc) checked
+out next to this repository, or set `SMOOTH_PANDOC`.

@@ -3,7 +3,7 @@ hide year: [1, p. 3]
 hide author: [1, p. 3]
 hide locator: [1]
 hide author, year: [1, p. 3]
-add title: [1, p. 3], “Flies”
+add title: [1, p. 3, “Flies”]
 all names: [1]
 long names: [1]
 fewer names: [1]

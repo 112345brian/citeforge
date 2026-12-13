@@ -14,6 +14,8 @@
   de: germanic,
   nl: germanic,
   no: germanic,
+  nb: germanic,
+  nn: germanic,
   da: germanic,
   fo: germanic,
   sv: ending("s", "", "szxß", skip-dotted: true),

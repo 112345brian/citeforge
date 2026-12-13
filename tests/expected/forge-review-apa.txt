@@ -1,0 +1,19 @@
+quoted: Doe (1999a, but not 5) | (Doe, 1999a, compare @ with this) | (Doe, 1999a, one; see (Smith et al., 2004) two) | (Doe, 1999a, nope: “as quoted”) | (see Doe, p. 3)
+tune first: Doe (p. 3) | Doe’s | Doe | (Doe, p. 3 only) | (Doe; Smith et al., 2004)
+tune add: (Doe, 1999a, p. 3, Frogs) | no year: Doe
+fields: MIT | A Thesis | Bell Labs | 7 | ACM | “A Manual” | [no organization]
+whole name: Dijk et al.’s (1999b) | Smith et al.’s | Bell hooks
+norwegian: Does
+german: Smith et al. | Dijk et al.
+own rule: de Doe (1999a) | de Doe (1999a)
+
+Bibliographie
+bell hooks. (2000). Love. P.
+Dijk, T. van, Vries, A. de, & Berg, C. (1999b). Discourse. P.
+Doe, J. (1999a). Frogs. P.
+Kim, A. (2002). A Report (technical report Nᵒ 7).
+Kim, B. (2003). A Manual.
+Kim, C. (2004,). A Paper. Proc.
+Kim, L. (2001). A Thesis.
+Smith, J., Jones, A., Brown, C., & Lee, D. (2004). Flies. J, 1, 300‑320.
+

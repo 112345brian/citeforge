@@ -3,14 +3,18 @@
 #import "@preview/smooth-pandoc:0.1.0" as core
 #import core: syntax
 #import "../rules/forms.typ": form-names
-#import "extension.typ": extension, extension-with
+#import "extension.typ": extension-with
+
+// The `genitives:` given at setup, so that the functions follow it too.
+#let setup-genitives = state("citeforge:genitives", (:))
+#let current() = extension-with(setup-genitives.get())
 
 // Function forms, under the names citesugar users know. They need no setup
 // rule.
 #let sugared(prefix, key, supplement, style, genitives: (:)) = context {
   let body = if supplement == none { [#prefix:] } else { [#prefix:#supplement] }
   let parsed = syntax.parse-supplement(str(key), body, forms: form-names + ("p",))
-  core.render(parsed.items, form: parsed.form, source: style, extension: extension-with(genitives))
+  core.render(parsed.items, form: parsed.form, source: style, extension: extension-with(setup-genitives.get() + genitives))
 }
 
 #let cite-bare(key, supplement: none, style: auto) = sugared("b", key, supplement, style)
@@ -21,10 +25,10 @@
 #let cite-prose-genitive = cite-genitive.with(form: "prose")
 #let cite-author-genitive = cite-genitive.with(form: "author")
 
-#let pc(input) = core.run(input, extension: extension)
-#let pct(input) = core.run(input, in-text: true, extension: extension)
-#let pc-bare(input) = core.run(input, in-text: false, form: "b", extension: extension)
-#let pc-possessive(input) = core.run(input, in-text: true, form: "ps", extension: extension)
+#let pc(input) = context core.run(input, extension: current())
+#let pct(input) = context core.run(input, in-text: true, extension: current())
+#let pc-bare(input) = context core.run(input, in-text: false, form: "b", extension: current())
+#let pc-possessive(input) = context core.run(input, in-text: true, form: "ps", extension: current())
 
 #let alone(key, form) = [#h(0pt)#cite(label(core.keys-of((key,)).first()), form: form)#h(0pt)]
 
@@ -39,8 +43,8 @@
   work
 }
 
-#let pc-items(..works, in-text: false) = core.pc-items(
+#let pc-items(..works, in-text: false) = context core.pc-items(
   ..works.pos().map(w => if type(w) == dictionary { w } else { item(w) }),
   in-text: in-text,
-  extension: extension,
+  extension: current(),
 )

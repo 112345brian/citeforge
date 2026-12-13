@@ -1,0 +1,33 @@
+quoted: Jane Doe1 |2 |3 |4 | (see Doe, p. 3)
+tune first: Doe5 | Doe’s6 | Doe |7 |8
+tune add:9 | no year: Doe10
+fields: MIT | A Thesis | Bell Labs | 7 | ACM | “A Manual” | [no organization]
+whole name: Teun van Dijk et al.’s11 | Smith et al.’s | Bell hooks
+norwegian: Does
+german: Smith u. a. | Dijk u. a.
+own rule: de Doe12 | de Doe13
+
+Bibliographie
+bell hooks. Love. P, 2000.
+Dijk, Teun van, Anna de Vries, et Carl Berg. Discourse. P, 1999.
+Doe, Jane. Frogs. P, 1999.
+Kim, Ann. A Report. technical report Nᵒ 7. 2002.
+Kim, Bo. A Manual. 2003.
+Kim, Cy. « A Paper ». In « Proc ». Numéro spécial, Proc, 2004.
+Kim, Lee. « A Thesis ». 2001.
+Smith, John, Amy Jones, Carl Brown, et Dan Lee. « Flies ». J 1 (2004): 300‑320.
+
+  1Frogs, but not 5.
+  2Doe, Frogs, compare @ with this.
+  3Doe, Frogs, one; see (John Smith et al., “Flies,” J 1 (2004): 300–320) two.
+  4Doe, Frogs, nope: “as quoted”.
+  5Frogs, 3.
+  6Frogs.
+  7Doe, Frogs, p. 3 only.
+  8Doe, Frogs; Smith et al., “Flies”.
+  9Doe, Frogs, 3, Frogs.
+  10Frogs.
+  11Discourse.
+  12Frogs.
+  13Frogs.
+
