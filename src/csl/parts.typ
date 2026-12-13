@@ -13,6 +13,8 @@
   attrs
 }
 
+/// Author names. `form` is "short" or "long"; `and-word` is "text", "symbol"
+/// or none; `initials: false` spells given names out.
 #let author(form: "short", et-al-min: 3, et-al-use-first: 1, and-word: "text", initials: true, ..look) = (
   kind: "author",
   form: form,
@@ -23,12 +25,14 @@
   look: formatting(..look),
 )
 
+/// The year of publication.
 #let year(..look) = (kind: "year", look: formatting(..look))
 
+/// The title; the short title unless `short: false`.
 #let title(short: true, ..look) = (kind: "title", short: short, look: formatting(..look))
 
-// `label`: auto prints "chap." and the like but leaves pages bare; "always"
-// labels pages too; none prints only the value.
+/// The page or other locator. `label`: auto prints "chap." and the like but
+/// leaves pages bare; "always" labels pages too; none prints only the value.
 #let locator(label: auto, label-form: "short", ..look) = (
   kind: "locator",
   label: label,
@@ -36,7 +40,8 @@
   look: formatting(..look),
 )
 
+/// The citation number, for numeric styles.
 #let number(..look) = (kind: "number", look: formatting(..look))
 
-// Any CSL variable: "publisher", "container-title", "volume", "page", "DOI"...
+/// Any CSL variable: "publisher", "container-title", "volume", "page", "DOI".
 #let field(name, ..look) = (kind: "field", name: name, look: formatting(..look))

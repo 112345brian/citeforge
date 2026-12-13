@@ -27,6 +27,19 @@ macOS, `~/.local/share` on Linux and `%APPDATA%` on Windows:
 - `{data-dir}/typst/packages/preview/smooth-pandoc/0.1.0`
 - `{data-dir}/typst/packages/preview/citeforge/0.1.0`
 
+## Options
+
+Set them on the setup line, as in `#show: citeforge.with(titles: "plain")`.
+
+| Option | Accepts | Default | Example |
+| --- | --- | --- | --- |
+| `labels` | More spellings for locator labels, each mapped to a CSL term such as `"page"`, `"chapter"` or `"section"` | `(:)` | `labels: ("S.": "page")` makes `@a[S. 3]` a page |
+| `forms` | Your own prefixes, each a function `(key, text) => content` | `(:)` | `forms: (see: (key, text) => [(see #cite(key, form: "author"), #text)])` |
+| `genitives` | Possessive rules by language code, each a function `name => content` | `(:)`, which keeps the built-in rules | `genitives: (fr: name => [de #name])` |
+| `titles` | `auto`, `"italic"`, `"quotes"` or `"plain"` | `auto`: italic for whole works, quoted otherwise | `titles: "plain"` |
+| `bare` | `"parenthetical"` or `"in-text"` | `"parenthetical"`: `@a` prints (Doe 1999) | `bare: "in-text"` makes `@a` print Doe (1999), as Pandoc does; `@a[]` is then (Doe 1999) |
+| `empty` | `none`, a form name such as `"a"`, `"y"`, `"p"`, `"ps"` or `"b"` (not `"only"`), or one of your `forms` | `none`: `@a[]` is the plain citation | `empty: "a"` makes `@a[]` print Doe |
+
 ## Forms
 
 Each has a spelled-out name and a short one. The colon is only needed when text

@@ -3,6 +3,10 @@
 
 #import "@preview/smooth-pandoc:0.1.0": csl
 
+/// The pieces of a `custom-style` or `tune(format: ..)` list: `part.author()`,
+/// `part.year()`, `part.title()`, `part.locator()`, `part.number()` and
+/// `part.field("name")`. Each takes `italic`, `bold`, `smallcaps`, `quotes`,
+/// `before` and `after`.
 #import "parts.typ" as part
 
 #let element = csl.element
