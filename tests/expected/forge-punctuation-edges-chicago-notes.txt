@@ -1,0 +1,17 @@
+1. On “A Very Long Title About Frogs and Their Ponds.”
+see Section 1, then.
+own style: “A Very Long Title About Frogs and Their Ponds,” and “A Very Long Title About Frogs and Their Ponds.”
+ref: “A Very Long Title About Frogs and Their Ponds,” and “A Very Long Title About Frogs and Their Ponds.”1 next, “A Very Long Title About Frogs and Their Ponds,”2
+1. numbered “A Very Long Title About Frogs and Their Ponds.”
+Term described “A Very Long Title About Frogs and Their Ponds.”
+3
+after a set rule “A Very Long Title About Frogs and Their Ponds.”
+
+Bibliography
+Doe, Jane. Frogs. P, 1999.
+Ng, Amy. “A Very Long Title About Frogs and Their Ponds.” Translated by Bo Poe. Journal of Ponds (Oslo), Wet Books, vol. 12, no. 3 (2010): 5–9. https://doi.org/10.1/x.
+
+    1Jane Doe, Frogs (P, 1999).
+    2Doe, Frogs.
+    3In a note “A Very Long Title About Frogs and Their Ponds.”
+

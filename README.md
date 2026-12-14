@@ -17,16 +17,6 @@ forms for prose, possessive and other citations. Needs Typst 0.15.
 #bibliography(path("refs.bib"))
 ```
 
-## Install
-
-citeforge is not on Typst Universe yet. Clone it and
-[smooth-pandoc](https://github.com/112345brian/smooth-pandoc), which it needs,
-to these folders, where `{data-dir}` is `~/Library/Application Support` on
-macOS, `~/.local/share` on Linux and `%APPDATA%` on Windows:
-
-- `{data-dir}/typst/packages/preview/smooth-pandoc/0.1.0`
-- `{data-dir}/typst/packages/preview/citeforge/0.1.0`
-
 ## Options
 
 Set them on the setup line, as in `#show: citeforge.with(titles: "plain")`.
@@ -119,6 +109,19 @@ choose one look for the whole document:
 ```typ no-run
 #show: citeforge.with(titles: "italic")     // or "quotes", "plain"
 ```
+
+A comma or period typed right after a quoted title goes inside the quotes where
+the CSL file says so (`punctuation-in-quote`) or, if it says nothing, in
+American English. So write `@a[title], and` with no quotes of your own. To
+override:
+
+```typ no-run
+#show: citeforge.with(punctuation: "outside")  // or "inside"
+```
+
+The mark is found in ordinary text, lists, numbered lists, term descriptions,
+headings, emphasis, quotes and footnotes. It is not found in table cells,
+figure captions or text built by your own functions; there it stays outside.
 
 This needs a CSL file. Only values Typst passes on to CSL can
 be printed: your own made-up BibTeX fields cannot.

@@ -19,6 +19,23 @@
 
 #let is-space(node) = repr(node.func()) == "space"
 
+// Carries a comma or period from after a citation into it; see punctuation.typ.
+#let punctuation-mark(mark) = metadata((kind: "citeforge:punctuation", mark: mark))
+
+#let is-punctuation(node) = (
+  node.func() == metadata
+    and type(node.value) == dictionary
+    and node.value.at("kind", default: none) == "citeforge:punctuation"
+)
+
+// Returns the mark, or "", and the supplement without it.
+#let split-punctuation(supplement) = {
+  let parts = parts-of(supplement)
+  let marks = parts.filter(is-punctuation)
+  if marks.len() == 0 { return ("", supplement) }
+  (marks.first().value.mark, parts.filter(p => not is-punctuation(p)).join())
+}
+
 // `#tune(..)` may come before a shorthand. It is set aside while the shorthand
 // is read and put back afterwards.
 #let split-options(supplement) = {
@@ -97,17 +114,20 @@
 }
 
 // One value of an entry, printed in the running text.
-#let field-citation(it, name, titles) = context {
+#let field-citation(it, name, titles, mark, punctuation) = context {
   let source = it.at("style", default: auto)
   if source == auto { source = csl.active-style() }
-  [#h(0pt)#cite(it.key, style: field-style(source, name, titles: titles))#h(0pt)]
+  let inside = if punctuation == auto { auto } else { punctuation == "inside" }
+  let style = field-style(source, name, titles: titles, mark: mark, inside: inside, lang: (text.lang, text.region))
+  [#h(0pt)#cite(it.key, style: style)#h(0pt)]
 }
 
 /// `show cite:` rule for the shorthands. `forms` are the writer's own
 /// prefixes: `forms.name(key, text)`, where `text` is what follows.
-#let shorthand(it, forms: (:), titles: auto) = {
+#let shorthand(it, forms: (:), titles: auto, punctuation: auto) = {
   let supplement = it.at("supplement", default: none)
   if supplement in (none, auto) { return it }
+  let (mark, supplement) = split-punctuation(supplement)
   let (options, bare) = split-options(supplement)
   let opts = options.join()
   let again(body) = cite(it.key, form: it.form, style: it.at("style", default: auto), supplement: body)
@@ -128,7 +148,7 @@
   let (text, atoms) = syntax.flatten(if bare == none { [] } else { bare }, ())
   let meant = interpret(text, own: forms.keys(), fields: field-names)
   if meant == none { return it }
-  if meant.kind == "field" { return field-citation(it, meant.name, titles) }
+  if meant.kind == "field" { return field-citation(it, meant.name, titles, mark, punctuation) }
 
   let rest = syntax.restore(meant.rest.trim(), atoms)
   if type(rest) == str { rest = [#rest] }

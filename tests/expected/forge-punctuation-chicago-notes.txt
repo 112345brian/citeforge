@@ -1,0 +1,19 @@
+comma: “A Very Long Title About Frogs and Their Ponds,” then. period: “Frog Ponds.” end
+italic: Frogs, and Frogs.
+not after it: “A Very Long Title About Frogs and Their Ponds” , spaced | “A Very Long Title About Frogs and Their Ponds”; semi | “A Very Long Title About Frogs and Their Ponds”… dots | “A
+Very Long Title About Frogs and Their Ponds”
+not a title: Journal of Ponds, and1, and2, and own, end
+call: “A Very Long Title About Frogs and Their Ponds,” tuned: “A Very Long Title About Frogs and Their Ponds.”
+• item “A Very Long Title About Frogs and Their Ponds,” here
+in emphasis “A Very Long Title About Frogs and Their Ponds,” here and strong “A Very Long Title About Frogs and Their Ponds.”
+“a quotation of “A Very Long Title About Frogs and Their Ponds.””
+included: “A Very Long Title About Frogs and Their Ponds,” and Frogs.
+british: ‘A Very Long Title About Frogs and Their Ponds’, and.
+
+Bibliography
+Doe, Jane. Frogs. P, 1999.
+Ng, Amy. “A Very Long Title About Frogs and Their Ponds.” Translated by Bo Poe. Journal of Ponds (Oslo), Wet Books, vol. 12, no. 3 (2010): 5–9. https://doi.org/10.1/x.
+
+  1Doe, Frogs.
+  2Doe, Frogs, 3.
+
