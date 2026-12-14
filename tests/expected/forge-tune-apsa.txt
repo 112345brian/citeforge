@@ -9,7 +9,6 @@ long names: (John Smith, Amy Jones, Carl Brown, & Dan Lee 2004)
 fewer names: (Smith et al. 2004)
 brackets: [Smith et al. 2004, 3] | Smith et al. 2004, 3
 between: (Doe 1999, 3 / Smith et al. 2004)
-own format: (2004 — Smith et al., p. 3)
 mixed works: (see Doe 1999, 3; Smith et al., 4)
 in text: Smith, Jones, Brown, and Lee (2004, 3)
 through cite: (Doe)

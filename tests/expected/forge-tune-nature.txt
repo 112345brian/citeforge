@@ -9,7 +9,6 @@ long names:1
 fewer names:1
 brackets:[1] |1
 between:1 / 2
-own format:2004 — Smith et al., p. 3
 mixed works: see 2,1
 in text: Smith, J., Jones, A., Brown, C. & Lee, D.1
 through cite:2

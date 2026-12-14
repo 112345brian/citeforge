@@ -1,6 +1,6 @@
 // What the settings do to each cited work. Pure: data in, data out.
 
-#let item-settings = ("hide", "add", "names", "format")
+#let item-settings = ("hide", "add", "names")
 #let citation-settings = ("brackets", "between")
 
 #let pick(options, names) = {

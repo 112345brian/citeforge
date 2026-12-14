@@ -2,7 +2,7 @@
 // swap brackets, or replace the format of one citation altogether.
 
 #import "@preview/smooth-pandoc:0.1.0": csl
-#import "spec.typ": compile, part
+#import "added.typ"
 
 #let element = csl.element
 #let elements = csl.elements
@@ -18,7 +18,6 @@
 ///   `initials` (false spells given names out), `and-word` ("text"/"symbol").
 /// - `brackets`: a pair such as `("[", "]")`, or none.
 /// - `between`: the separator between works.
-/// - `format`: a list of `part`s and strings that replaces the layout.
 ///
 /// `brackets` and `between` apply to the whole citation, the rest to one work.
 #let tune(..settings) = {
@@ -26,7 +25,7 @@
   let options = settings.named()
   for name in options.keys() {
     assert(
-      name in ("hide", "add", "names", "brackets", "between", "format"),
+      name in ("hide", "add", "names", "brackets", "between"),
       message: "citeforge: unknown setting `" + name + "`",
     )
   }
@@ -91,7 +90,7 @@
     let pick = if "title-short" in named { "title-short" } else { named.first() }
     return element("text", attrs: (macro: pick + suffix))
   }
-  compile((part.title(),))
+  added.title()
 }
 
 #let transform(style, options) = {
@@ -107,20 +106,6 @@
 
   let hidden = options.at("hide", default: ())
   let names = options.at("names", default: (:))
-  if "format" in options {
-    let new = compile(options.format)
-    // Keep the brackets a style such as IEEE puts inside its layout.
-    let old = layout.children.filter(c => type(c) == dictionary)
-    if old.len() == 1 and old.first().tag == "group" and "prefix" in old.first().attrs {
-      new = element(
-        "group",
-        attrs: (prefix: old.first().attrs.prefix, suffix: old.first().attrs.at("suffix", default: "")),
-        children: (new,),
-      )
-    }
-    layout.children = (new,)
-  }
-
   let change(node, inside-substitute) = {
     if hidden.len() > 0 { node = hide-node(node, hidden) }
     if names.len() > 0 {
@@ -149,15 +134,15 @@
     }
   }
 
-  let added = options.at("add", default: ()).map(what => if what == "title" {
+  let extra = options.at("add", default: ()).map(what => if what == "title" {
     title-node(macros)
   } else if what == "author" {
-    compile((part.author(),))
+    added.author()
   } else {
-    compile((part.year(),))
+    added.year()
   })
-  if added.len() > 0 {
-    let join(children) = (element("group", attrs: (delimiter: ", "), children: children + added),)
+  if extra.len() > 0 {
+    let join(children) = (element("group", attrs: (delimiter: ", "), children: children + extra),)
     // Add inside the brackets a style such as IEEE puts on a group.
     let only = layout.children.filter(c => type(c) == dictionary)
     if only.len() == 1 and only.first().tag == "group" and "prefix" in only.first().attrs {

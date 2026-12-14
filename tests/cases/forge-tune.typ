@@ -26,8 +26,6 @@ brackets: @smith2004[#tune(brackets: ("[", "]")) p. 3] | @smith2004[#tune(bracke
 
 between: @doe99[#tune(between: " / ") p. 3; @smith2004]
 
-own format: @smith2004[#tune(format: (part.year(), " — ", part.author(), ", ", part.locator(label: "always"))) p. 3]
-
 mixed works: @doe99[see @, p. 3; @smith2004[#tune(hide: "year") p. 4]]
 
 in text: @smith2004[#tune(names: (et-al-min: 10, et-al-use-first: 10))p:p. 3]

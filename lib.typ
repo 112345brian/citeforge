@@ -12,7 +12,6 @@
 #import "src/typst/extension.typ": extension-with
 #import "src/typst/functions.typ": cite-bare, cite-genitive, cite-prose-genitive, cite-author-genitive, pc, pct, pc-bare, pc-possessive, pc-author, pc-year, item, pc-items, setup-genitives
 #import "src/csl/tune.typ": tune
-#import "src/csl/spec.typ": part
 
 /// Setup: `#show: citeforge`. Use it instead of `smooth-pandoc`.
 ///

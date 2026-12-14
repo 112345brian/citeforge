@@ -134,7 +134,6 @@ Put `#tune(...)` inside the brackets. Your CSL file still does the formatting.
 | `names:` | `form`, `et-al-min`, `et-al-use-first`, `initials`, `and-word` | `names: (et-al-min: 10)` → (Smith, Jones, Brown, and Lee 2004) |
 | `brackets:` | a pair, or `none` | `brackets: ("[", "]")` |
 | `between:` | separator between works | `between: " / "` |
-| `format:` | your own layout for this citation: `part`s and strings | `format: (part.year(), " — ", part.author())` |
 
 `brackets` and `between` apply to the whole citation, the others to the work
 they are written in:
@@ -146,22 +145,6 @@ they are written in:
 
 A tuned citation does not merge with its neighbours, so put grouped works in
 one set of brackets.
-
-### Parts for `format:`
-
-A string between two parts prints only when both do.
-
-| Part | Options |
-| --- | --- |
-| `part.author()` | `form`, `et-al-min`, `et-al-use-first`, `and-word`, `initials` |
-| `part.year()` | |
-| `part.title()` | `short` |
-| `part.locator()` | `label:` `auto` (pages bare), `"always"`, `none`; `label-form` |
-| `part.number()` | the citation number, in a numeric style |
-| `part.field("publisher")` | any CSL variable |
-
-Every part also takes `italic`, `bold`, `smallcaps`, `quotes`, `before` and
-`after`.
 
 ## Your own prefixes
 
@@ -215,13 +198,12 @@ It takes a form name (`"a"`, `"y"`, `"p"`, `"ps"`, `"b"`) or one of your
 - Typst does not pass a conference paper's `organization` to styles, so
   `@x[organization]` prints "[no organization]" for `@inproceedings`.
 - Everything in smooth-pandoc's limits applies.
-- `hide`, `add`, `names`, `brackets`, `format`, `[title]` and other fields,
+- `hide`, `add`, `names`, `brackets`, `[title]` and other fields,
   `ps:`, `b:`, `only:` and `^p` need a CSL file, not a built-in style name.
 - A numeric style shows a number, so hiding author or year changes nothing.
 - `add:` can repeat something a style already prints (Chicago notes already
   has the title). Added authors and years use a plain format; an added title
   uses the style's own title macro when it has one.
-- A `format:` list cannot express different layouts by entry type.
 
 ## Layout
 
