@@ -97,7 +97,7 @@
 #let transform(style, options) = {
   let root = csl.load-style(style)
   if root == none {
-    panic("citeforge: changing a citation needs the CSL file. Use `path(\"your-style.csl\")` or `custom-style(..)`.")
+    panic("citeforge: changing a citation needs the CSL file. Use `path(\"your-style.csl\")`.")
   }
   let macros = (:)
   for m in elements(root, "macro") { macros.insert(m.attrs.name, m) }

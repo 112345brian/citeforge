@@ -33,7 +33,7 @@
 /// - `genitives`: possessive rules by language, added to the ones from setup.
 #let cite-genitive(key, supplement: none, style: auto, form: "prose", genitives: (:)) = {
   assert(form in ("prose", "author"), message: "citeforge: cite-genitive takes form \"prose\" or \"author\"")
-  sugared(if form == "prose" { "ps" } else { "as" }, key, supplement, style, genitives: genitives)
+  sugared(if form == "prose" { "ps" } else { "s" }, key, supplement, style, genitives: genitives)
 }
 /// `cite-genitive` with `form: "prose"`: Doe’s (1999).
 #let cite-prose-genitive = cite-genitive.with(form: "prose")

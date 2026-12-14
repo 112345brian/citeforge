@@ -2,8 +2,8 @@
 
 Cite to your own specification. Everything
 [smooth-pandoc](https://github.com/112345brian/smooth-pandoc) does (Pandoc's citation features in
-`@key[...]` and `#cite`), plus control over each part of a citation, formats
-written in Typst, and short forms for prose, possessive and other citations. Needs Typst 0.15.
+`@key[...]` and `#cite`), plus control over each part of a citation and short
+forms for prose, possessive and other citations. Needs Typst 0.15.
 
 ```typ no-run
 #import "@preview/citeforge:0.1.0": *
@@ -11,7 +11,7 @@ written in Typst, and short forms for prose, possessive and other citations. Nee
 #set bibliography(style: path("apsa.csl"))
 
 @doe99[only: 3]                         // (3)
-@doe99['s p. 3]                         // Doe’s (1999, 3)
+@doe99[ps: p. 3]                        // Doe’s (1999, 3)
 @doe99[#tune(hide: "year") p. 3]        // (Doe, 3)
 
 #bibliography(path("refs.bib"))
@@ -42,26 +42,28 @@ Set them on the setup line, as in `#show: citeforge.with(titles: "plain")`.
 
 ## Forms
 
-Each has a spelled-out name and a short one. The colon is only needed when text
+Each has one spelled-out name and one short one, except `only:`. The colon is only needed when text
 follows without a comma: `@a[y]`, `@a[s]`, `@a[p, p. 3]`. `only:` always
 needs it.
 
 | Spelled out | Short | APSA output |
 | --- | --- | --- |
 | `@a[prose: p. 3]` | `@a[p: p. 3]` | Doe (1999, 3) |
-| `@a['s p. 3]` or `@a[possessive: p. 3]` | `@a[ps: p. 3]` | Doe’s (1999, 3) |
-| `@a[possessive-author]` | `@a[s]` (or `@a[as]`) | Doe’s |
-| `@a[author]` | `@a[a]` or `@a[-]` | Doe |
+| `@a[possessive: p. 3]` | `@a[ps: p. 3]` | Doe’s (1999, 3) |
+| `@a[possessive-author]` | `@a[s]` | Doe’s |
+| `@a[author]` | `@a[a]` | Doe |
 | `@a[year]` | `@a[y]` | 1999 |
 | `@a[bare: p. 3]` | `@a[b: p. 3]` | Doe 1999, 3 |
 | `@a[only: 319-320]` | `@a[=@, p. 319-320]` | (319–20) |
 
-The space after the colon is optional. `@a[-]` prints the author alone. It is not Pandoc's `-@`, which does the
-reverse: `@a[-@]` drops the author and prints (1999).
+The older spellings `@a['s]`, `@a[as]` and `@a[-]` stop with an error naming
+`[ps]`, `[s]` or `[a]`.
 
-`'s` goes first inside the brackets:
-`@a['s]`. It cannot go after the key (`@a's`), because a citation cannot see
-the text that follows it. Brackets that start with one of these names and a
+The space after the colon is optional. Pandoc's `-@` works as usual: `@a[-@]`
+drops the author and prints (1999).
+
+A possessive is written inside the brackets (`@a[ps]`), not after the key
+(`@a's`), because a citation cannot see the text that follows it. Brackets that start with one of these names and a
 colon or comma, or hold only the name, are read as that form. To cite a locator
 spelled like one, use braces: `@a[{a}]`.
 
@@ -73,7 +75,7 @@ its number, a note style treats it as `-@`, and a style that prints no locators
 ignores it.
 
 `^` capitalizes the name's first letter, for the start of a sentence:
-`@a[^a]`, `@a[^p, p. 3]`, `@a[^s]`, `@a[^-]`, `@a[^'s]`. It changes nothing
+`@a[^a]`, `@a[^p, p. 3]`, `@a[^ps]`, `@a[^s]`. It changes nothing
 when the style prints no lowercase start (APSA and APA print `van Dijk` as
 `Dijk`; IEEE starts with the initial). Not available for `bare:`.
 
@@ -118,7 +120,7 @@ choose one look for the whole document:
 #show: citeforge.with(titles: "italic")     // or "quotes", "plain"
 ```
 
-This needs a CSL file or `custom-style`. Only values Typst passes on to CSL can
+This needs a CSL file. Only values Typst passes on to CSL can
 be printed: your own made-up BibTeX fields cannot.
 
 ## Control over one citation: `#tune`
@@ -132,7 +134,7 @@ Put `#tune(...)` inside the brackets. Your CSL file still does the formatting.
 | `names:` | `form`, `et-al-min`, `et-al-use-first`, `initials`, `and-word` | `names: (et-al-min: 10)` → (Smith, Jones, Brown, and Lee 2004) |
 | `brackets:` | a pair, or `none` | `brackets: ("[", "]")` |
 | `between:` | separator between works | `between: " / "` |
-| `format:` | your own layout for this citation | `format: (part.year(), " — ", part.author())` |
+| `format:` | your own layout for this citation: `part`s and strings | `format: (part.year(), " — ", part.author())` |
 
 `brackets` and `between` apply to the whole citation, the others to the work
 they are written in:
@@ -145,20 +147,9 @@ they are written in:
 A tuned citation does not merge with its neighbours, so put grouped works in
 one set of brackets.
 
-## Your own format, no CSL file
+### Parts for `format:`
 
-`custom-style` turns a description into a style in memory.
-
-```typ no-run
-#set bibliography(style: custom-style(
-  cite: (part.author(smallcaps: true), " ", part.year(), " | ", part.locator()),
-  brackets: ("⟨", "⟩"),
-  between: " + ",
-))
-```
-
-`cite:` and `entry:` (the bibliography line) are lists of parts and strings. A
-string between two parts prints only when both do.
+A string between two parts prints only when both do.
 
 | Part | Options |
 | --- | --- |
@@ -166,12 +157,11 @@ string between two parts prints only when both do.
 | `part.year()` | |
 | `part.title()` | `short` |
 | `part.locator()` | `label:` `auto` (pages bare), `"always"`, `none`; `label-form` |
-| `part.number()` | the citation number, for `numeric: true` |
+| `part.number()` | the citation number, in a numeric style |
 | `part.field("publisher")` | any CSL variable |
 
 Every part also takes `italic`, `bold`, `smallcaps`, `quotes`, `before` and
-`after`. `custom-style` also takes `numeric`, `note`, `superscript` and
-`page-ranges` (`"chicago"`, `"expanded"`, `"minimal"`, `"minimal-two"`).
+`after`.
 
 ## Your own prefixes
 
@@ -186,9 +176,11 @@ Every part also takes `italic`, `bold`, `smallcaps`, `quotes`, `before` and
 ## Coming from citesugar
 
 Replace `#show cite: citesugar` with `#show: citeforge`, and drop the citesugar
-import. The `p:`, `ps:`, `a:`, `as:`, `y:` and `b:` prefixes, `forms:`,
+import. The `p:`, `ps:`, `a:`, `y:` and `b:` prefixes, `forms:`,
 `genitives:`, `cite-bare`, `cite-genitive`, `cite-prose-genitive` and
 `cite-author-genitive` keep their names. Differences:
+
+- citesugar's `as:` is `s:` here.
 
 - locators are formatted by the style instead of printed as typed;
 - `b:` drops the style's brackets and nothing else, so a numeric style whose
@@ -224,16 +216,12 @@ It takes a form name (`"a"`, `"y"`, `"p"`, `"ps"`, `"b"`) or one of your
   `@x[organization]` prints "[no organization]" for `@inproceedings`.
 - Everything in smooth-pandoc's limits applies.
 - `hide`, `add`, `names`, `brackets`, `format`, `[title]` and other fields,
-  `'s`, `ps:`, `b:`, `only:` and `^p` need a CSL file or `custom-style`, not a
-  built-in style name.
+  `ps:`, `b:`, `only:` and `^p` need a CSL file, not a built-in style name.
 - A numeric style shows a number, so hiding author or year changes nothing.
 - `add:` can repeat something a style already prints (Chicago notes already
   has the title). Added authors and years use a plain format; an added title
   uses the style's own title macro when it has one.
-- A list of parts cannot express different layouts by entry type. Write a CSL
-  file for that.
-- In a numeric `custom-style`, Typst builds `@a[prose:]`'s name from the
-  bibliography entry, so punctuation you put right after the author shows up.
+- A `format:` list cannot express different layouts by entry type.
 
 ## Layout
 

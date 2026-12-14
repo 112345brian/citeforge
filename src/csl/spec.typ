@@ -1,9 +1,8 @@
-// Write a citation format in Typst. It becomes a CSL style in memory, so it
-// works with everything that works on a CSL file.
+// Turns a list of `part`s and strings into CSL, for `tune(format: ..)`.
 
 #import "@preview/smooth-pandoc:0.1.0": csl
 
-/// The pieces of a `custom-style` or `tune(format: ..)` list: `part.author()`,
+/// The pieces of a `tune(format: ..)` list: `part.author()`,
 /// `part.year()`, `part.title()`, `part.locator()`, `part.number()` and
 /// `part.field("name")`. Each takes `italic`, `bold`, `smallcaps`, `quotes`,
 /// `before` and `after`.
@@ -87,91 +86,4 @@
   assert(done != none, message: "citeforge: a format needs at least one part")
   if pending != "" { done = element("group", attrs: (suffix: pending), children: (done,)) }
   done
-}
-
-#let default-entry = (
-  part.author(form: "long", et-al-min: 20, et-al-use-first: 19),
-  part.year(before: " (", after: ")"),
-  ". ",
-  part.title(short: false),
-  ". ",
-  part.field("container-title", italic: true),
-  " ",
-  part.field("volume"),
-  ": ",
-  part.field("page"),
-  ".",
-)
-
-/// A complete style from your own description, as the bytes `cite` and
-/// `bibliography` accept. No CSL file involved.
-///
-/// ```typ
-/// #set bibliography(style: custom-style(
-///   cite: (part.author(), " ", part.year(), ", ", part.locator()),
-/// ))
-/// ```
-#let custom-style(
-  cite: (part.author(), " ", part.year(), ", ", part.locator()),
-  brackets: ("(", ")"),
-  between: "; ",
-  entry: default-entry,
-  numeric: false,
-  note: false,
-  superscript: false,
-  page-ranges: none,
-) = {
-  let layout-attrs = (delimiter: between)
-  if brackets != none {
-    layout-attrs.insert("prefix", brackets.at(0))
-    layout-attrs.insert("suffix", brackets.at(1))
-  }
-  if superscript { layout-attrs.insert("vertical-align", "sup") }
-
-  let key(macro) = element("key", attrs: (macro: macro))
-  let sort = element("sort", children: if numeric {
-    (element("key", attrs: (variable: "citation-number")),)
-  } else {
-    (key("sort-author"), key("sort-year"))
-  })
-  // Closing punctuation belongs to the layout: left on a group, it leaks into
-  // the author-only form Typst builds from the entry.
-  let close = (:)
-  if type(entry.last()) == str {
-    close.insert("suffix", entry.last())
-    entry = entry.slice(0, -1)
-  }
-  let entry-layout = (compile(entry),)
-  if numeric {
-    entry-layout = (element("text", attrs: (variable: "citation-number", prefix: "[", suffix: "] ")),) + entry-layout
-  }
-
-  let text-node(tag, value) = element(tag, children: (value,))
-  let info = element("info", children: (
-    text-node("title", "citeforge custom style"),
-    text-node("id", "urn:citeforge:custom"),
-    element("category", attrs: (citation-format: if numeric { "numeric" } else if note { "note" } else { "author-date" })),
-    text-node("updated", "2026-01-01T00:00:00+00:00"),
-  ))
-  let root = element(
-    "style",
-    attrs: (
-      version: "1.0",
-      class: if note { "note" } else { "in-text" },
-    ) + if page-ranges != none { (page-range-format: page-ranges) },
-    children: (
-      info,
-      element("macro", attrs: (name: "sort-author"), children: (node-of(part.author(form: "long")),)),
-      element("macro", attrs: (name: "sort-year"), children: (node-of(part.year()),)),
-      element("citation", attrs: (disambiguate-add-year-suffix: "true"), children: (
-        sort,
-        element("layout", attrs: layout-attrs, children: (compile(cite),)),
-      )),
-      element("bibliography", attrs: (hanging-indent: if numeric { "false" } else { "true" }), children: (
-        ..if not numeric { (sort,) },
-        element("layout", attrs: close, children: entry-layout),
-      )),
-    ),
-  )
-  bytes(csl.serialize(root))
 }

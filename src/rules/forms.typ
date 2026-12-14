@@ -4,7 +4,7 @@
 #let prefixes = (
   p: "p", prose: "p",
   ps: "ps", possessive: "ps",
-  s: "as", "as": "as", "possessive-author": "as",
+  s: "as", "possessive-author": "as",
   a: "a", author: "a",
   y: "y", year: "y",
   b: "b", bare: "b",
@@ -19,13 +19,19 @@
 
 #let named = regex("^\\s*([\\p{L}][\\p{L}\\p{N}-]*)\\s*(:|,|$)\\s*")
 
-// What follows a leading `'s`, or none if there is none.
-#let after-possessive(text) = {
-  let s = text.match(regex("^['’]s"))
-  if s == none { return none }
-  let rest = text.slice(s.end)
-  if rest.match(regex("^[\\p{L}\\p{N}]")) != none { return none }
-  rest.replace(regex("^\\s*,"), "")
+// Spellings that used to be forms. Left alone they would print as text inside
+// the citation, so they are named instead.
+#let removed-spelling = regex("^(\\^?)(-$|['’]s(?:$|[^\\p{L}\\p{N}])|as\\s*(?:$|[:,]))")
+
+/// The removed form a bracket uses and what to write instead, or none.
+/// `own` lists the writer's prefixes, which win.
+#let removed(text, own: ()) = {
+  let found = text.trim().match(removed-spelling)
+  if found == none { return none }
+  let (cap, word) = found.captures
+  let (old, new) = if word == "-" { ("-", "a") } else if word.starts-with("as") { ("as", "s") } else { ("'s", "ps") }
+  if old == "as" and "as" in own { return none }
+  (old: cap + old, new: cap + new)
 }
 
 /// Reads a bracket's text. Returns none to leave the citation alone, or
@@ -40,17 +46,10 @@
 
   if text.starts-with("^") {
     let after = text.slice(1).trim()
-    let rest = after-possessive(after)
-    if rest != none { return spell("cap-ps", rest) }
-    if after == "-" { return spell("cap-a", "") }
     let found = after.match(named)
     if found == none or found.captures.first() not in capitalizable { return none }
     return spell("cap-" + found.captures.first(), after.slice(found.end))
   }
-
-  if text == "-" { return spell("a", "") }
-  let rest = after-possessive(text)
-  if rest != none { return spell("ps", rest) }
 
   let found = text.match(named)
   if found == none { return none }

@@ -1,21 +1,32 @@
 // The inner rules, tested without a document, a style or a citation.
-#import "/src/rules/forms.typ": interpret, form-names
+#import "/src/rules/forms.typ": interpret, form-names, removed
 #import "/src/rules/names.typ": endings, capitalized
 #import "/src/rules/works.typ": settle
 
 #let spell(name, rest: "") = (kind: "spell", name: name, rest: rest)
 #let read(text) = interpret(text, own: ("x",), fields: ("title", "page-range", "year"))
 
-#assert.eq(read("-"), spell("a"))
-#assert.eq(read("'s"), spell("ps"))
-#assert.eq(read("’s, p. 3"), spell("ps", rest: " p. 3"))
-#assert.eq(read("'see'"), none)
+// Removed spellings are not forms.
+#for text in ("-", "'s", "’s, p. 3", "as", "as:", "^-", "^'s", "^as") {
+  assert.eq(read(text), none)
+  assert(removed(text) != none, message: text)
+}
+#assert.eq(removed("'s p. 3"), (old: "'s", new: "ps"))
+#assert.eq(removed("^as, p. 3"), (old: "^as", new: "^s"))
+// Ordinary text that only looks similar.
+#for text in ("as cited in Lee", "assumed", "'sic'", "'see'", "-3", "- and more", "-@", "s", "ps", "a", "", "p: 's") {
+  assert.eq(removed(text), none, message: text)
+}
+#assert.eq(removed("as:", own: ("as",)), none)
+#assert.eq(read("ps, p. 3"), spell("ps", rest: "p. 3"))
+#assert.eq(read("s"), spell("s"))
+#assert(not form-names.contains("as") and not form-names.contains("cap-as"))
 #assert.eq(read("y"), spell("y"))
 #assert.eq(read("p, p. 3"), spell("p", rest: "p. 3"))
 #assert.eq(read("p: p. 3"), none)
 #assert.eq(read("^p"), spell("cap-p"))
-#assert.eq(read("^-"), spell("cap-a"))
-#assert.eq(read("^'s"), spell("cap-ps"))
+#assert.eq(read("^a"), spell("cap-a"))
+#assert.eq(read("^ps"), spell("cap-ps"))
 #assert.eq(read("^"), none)
 #assert.eq(read("^y"), none)
 #assert.eq(read("x:two"), (kind: "own", name: "x", rest: "two"))

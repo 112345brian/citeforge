@@ -2,9 +2,9 @@ prefixes: Doe (1999) | Doe (1999, 64) | Doe’s (1999) | Doe’s | Doe | 1999 | 
 custom: (see the whole of Doe, chapter two) | custom b
 spelled out: Doe (1999, 3) | Doe’s (1999, 3) | Doe’s | Doe | 1999 | Doe 1999, 3 | (319–20)
 no colon: Doe’s | 1999 | Doe | Doe (1999) | Doe (1999, 3) | Doe’s (1999) | custom b | Doe | 1999 | (see the whole of Doe, )
-dash: Doe | Doe | suppressed: (1999) | (1999, 3)
-capital: Dijk, Vries, and Berg (1999) | Dijk, Vries, and Berg (1999, 3) | Dijk, Vries, and Berg (1999, 3) | Dijk, Vries, and Berg’s | Dijk, Vries, and Berg | Dijk, Vries, and Berg | Dijk, Vries, and Berg’s
-(1999) | Dijk, Vries, and Berg’s (1999) | Dijk, Vries, and Berg’s (1999, 3) | Bell hooks | Bell hooks (2000) | Doe (1999)
+suppressed: (1999) | (1999, 3)
+capital: Dijk, Vries, and Berg (1999) | Dijk, Vries, and Berg (1999, 3) | Dijk, Vries, and Berg (1999, 3) | Dijk, Vries, and Berg’s | Dijk, Vries, and Berg | Dijk, Vries, and Berg’s (1999) | Dijk, Vries, and
+Berg’s (1999, 3) | Bell hooks | Bell hooks (2000) | Doe (1999)
 lowercase: Dijk, Vries, and Berg (1999) | Dijk, Vries, and Berg’s | Dijk, Vries, and Berg | Dijk, Vries, and Berg’s (1999) | (Dijk, Vries, and Berg 1999) | bell hooks
 untouched by it: (Doe 1999, ^) | (Doe 1999, ^y)
 titles: “A Very Long Title About Frogs and Their Ponds” | “Frog Ponds” | “Frog Ponds” | Frogs | Discourse
@@ -13,8 +13,8 @@ more: Reed | Oslo | 2 | Wet Books | 123 | 456 | Ann Roe | Bo Poe | Journal of Po
 missing and neighbours: [no journal] | “A Very Long Title About Frogs and Their Ponds” (Doe 1999)
 quoted: (Doe 1999, p. 3, 4, and 8, but not 5) | Doe (1999, p. 3, but not 5) | (Doe 1999, see the appendix) | Doe (1999, throughout)
 quotes kept: (Doe 1999, “the original position”) | (Doe 1999, see “x”) | (Doe 1999, “a” and “b”) | (Doe 1999, all of it) | (Doe 1999, all of it)
-not forms: (Doe 1999, a) | (Doe 1999, passim) | (Doe 1999, sic) | (Doe 1999, 3)
-apostrophe: Doe’s (1999) | Doe’s (1999, 3) | Doe’s (1999, 3) | Doe’s (1999) | Lewis’ (1986) | Doe’s (1999) | (Doe 1999, ‘see @’) | Doe’s (1999; also Smith et al. 2004)
+not forms: (Doe 1999, as cited there) | (Doe 1999, a) | (Doe 1999, passim) | (Doe 1999, sic) | (Doe 1999, 3)
+possessive: Doe’s (1999) | Doe’s (1999, 3) | Lewis’ (1986) | Doe’s (1999) | Doe’s (1999; also Smith et al. 2004)
 functions: Doe 1999 | Doe 1999, 64 | Doe’s (1999) | Lewis’ | Doe’s (1999, 3) | Lewis’s (1986)
 german: Does (1999) | Lewis’ | Does (1999)
 swedish: Does | Lewis

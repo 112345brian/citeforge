@@ -1,5 +1,5 @@
 // citeforge: everything in smooth-pandoc, plus control over each part of a
-// citation and styles written in Typst. This file only wires the parts.
+// citation. This file only wires the parts.
 //
 //   src/rules/  what citations mean; pure, imports nothing outward
 //   src/typst/  markup, rendering and the plug into smooth-pandoc
@@ -12,7 +12,7 @@
 #import "src/typst/extension.typ": extension-with
 #import "src/typst/functions.typ": cite-bare, cite-genitive, cite-prose-genitive, cite-author-genitive, pc, pct, pc-bare, pc-possessive, pc-author, pc-year, item, pc-items, setup-genitives
 #import "src/csl/tune.typ": tune
-#import "src/csl/spec.typ": custom-style, part
+#import "src/csl/spec.typ": part
 
 /// Setup: `#show: citeforge`. Use it instead of `smooth-pandoc`.
 ///

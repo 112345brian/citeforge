@@ -1,10 +1,0 @@
-plain: [1; 2]
-locator: [2, p. 319–320] | [2, p. 2]
-pandoc: [see 1, p. 3] | [1, p. 3] | [1, p. 3] | [1, p. 3; also 2, p. 1]
-in text: J. Doe [1, p. 3] | J. Doe’s [1]
-tuned: [2, p. 3]
-
-Bibliography
-[1] J. Doe (1999). Frogs.
-[2] J. Smith, A. Jones, C. Brown, and D. Lee (2004). Flies. J 1: 300–320.
-

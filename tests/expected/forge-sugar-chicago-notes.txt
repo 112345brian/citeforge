@@ -2,20 +2,20 @@ prefixes: Jane Doe1 | Doe2 | Doe’s3 | Doe’s | Doe | 1999 | David Lewis’4 |
 custom: (see the whole of Doe, chapter two) | custom b
 spelled out: Doe5 | Doe’s6 | Doe’s | Doe | 1999 |7 |8
 no colon: Doe’s | 1999 | Doe | Doe9 | Doe10 | Doe’s11 | custom b | Doe | 1999 | (see the whole of Doe, )
-dash: Doe | Doe | suppressed:12 |13
-capital: Teun van Dijk et al.14 | Dijk et al.15 | Dijk et al.16 | Dijk et al.’s | Dijk et al. | Dijk et al. | Dijk et al.’s17 | Dijk et al.’s18 | Dijk et al.’s19 | Bell hooks | Bell hooks20 | Doe21
-lowercase: Dijk et al.22 | Dijk et al.’s | Dijk et al. | Dijk et al.’s23 |24 | bell hooks
-untouched by it:25 |26
+suppressed:12 |13
+capital: Teun van Dijk et al.14 | Dijk et al.15 | Dijk et al.16 | Dijk et al.’s | Dijk et al. | Dijk et al.’s17 | Dijk et al.’s18 | Bell hooks | Bell hooks19 | Doe20
+lowercase: Dijk et al.21 | Dijk et al.’s | Dijk et al. | Dijk et al.’s22 |23 | bell hooks
+untouched by it:24 |25
 titles: “A Very Long Title About Frogs and Their Ponds” | “Frog Ponds” | “Frog Ponds” | Frogs | Discourse
 fields: Journal of Ponds | 12 | 3 | 5–9 | 10.1/x | https://example.org/a | Ponds. | A note
 more: Reed | Oslo | 2 | Wet Books | 123 | 456 | A. Roe | B. Poe | Journal of Ponds | Reed
-missing and neighbours: [no journal] | “A Very Long Title About Frogs and Their Ponds”27
-quoted:28 | Doe29 |30 | Doe31
-quotes kept:32 |33 |34 |35 |36
-not forms:37 |38 |39 |40
-apostrophe: Doe’s41 | Doe’s42 | Doe’s43 | Doe’s44 | Lewis’45 | Doe’s46 |47 | Doe’s48
-functions:49 |50 | Doe’s51 | Lewis’ | Doe’s52 | Lewis’s53
-german: Does54 | Lewis’ | Does55
+missing and neighbours: [no journal] | “A Very Long Title About Frogs and Their Ponds”26
+quoted:27 | Doe28 |29 | Doe30
+quotes kept:31 |32 |33 |34 |35
+not forms:36 |37 |38 |39 |40
+possessive: Doe’s41 | Doe’s42 | Lewis’43 | Doe’s44 | Doe’s45
+functions:46 |47 | Doe’s48 | Lewis’ | Doe’s49 | Lewis’s50
+german: Does51 | Lewis’ | Does52
 swedish: Does | Lewis
 
 Referenser
@@ -43,42 +43,39 @@ Smith, John, Amy Jones, Carl Brown, och Dan Lee. ”Flies”. J 1 (2004): 300–
   15Discourse, 3.
   16Discourse, 3.
   17Discourse.
-  18Discourse.
-  19Discourse, 3.
-  20Love.
-  21Frogs.
+  18Discourse, 3.
+  19Love.
+  20Frogs.
+  21Discourse.
   22Discourse.
-  23Discourse.
-  24Dijk et al., Discourse.
-  25Doe, Frogs, ^.
-  26Doe, Frogs, ^y.
-  27Doe, Frogs.
-  28Doe, Frogs, p. 3, 4, and 8, but not 5.
-  29Frogs, p. 3, but not 5.
-  30Doe, Frogs, see the appendix.
-  31Frogs, throughout.
-  32Doe, Frogs, “the original position”.
-  33Doe, Frogs, see “x”.
-  34Doe, Frogs, “a” and “b”.
+  23Dijk et al., Discourse.
+  24Doe, Frogs, ^.
+  25Doe, Frogs, ^y.
+  26Doe, Frogs.
+  27Doe, Frogs, p. 3, 4, and 8, but not 5.
+  28Frogs, p. 3, but not 5.
+  29Doe, Frogs, see the appendix.
+  30Frogs, throughout.
+  31Doe, Frogs, “the original position”.
+  32Doe, Frogs, see “x”.
+  33Doe, Frogs, “a” and “b”.
+  34Doe, Frogs, all of it.
   35Doe, Frogs, all of it.
-  36Doe, Frogs, all of it.
+  36Doe, Frogs, as cited there.
   37Doe, Frogs, a.
   38Doe, Frogs, passim.
   39Doe, Frogs, sic.
   40Doe, Frogs, 3.
   41Frogs.
   42Frogs, 3.
-  43Frogs, 3.
+  43Plurality.
   44Frogs.
-  45Plurality.
-  46Frogs.
-  47Doe, Frogs, ‘see @’.
-  48Frogs; also Smith et al., “Flies”.
-  49Doe, Frogs
-  50Doe, Frogs, 64
+  45Frogs; also Smith et al., “Flies”.
+  46Doe, Frogs
+  47Doe, Frogs, 64
+  48Frogs.
+  49Frogs, 3.
+  50Plurality.
   51Frogs.
-  52Frogs, 3.
-  53Plurality.
-  54Frogs.
-  55Frogs.
+  52Frogs.
 

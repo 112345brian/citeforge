@@ -3,13 +3,9 @@
 
 #import "@preview/smooth-pandoc:0.1.0" as core
 #import core: csl, syntax
-#import "../rules/forms.typ": interpret, prefixes
+#import "../rules/forms.typ": interpret, prefixes, removed
 #import "../csl/fields.typ": field-style, names as field-names
 
-#let is-quote(node) = node.func() == smartquote and not node.at("double", default: true)
-
-// Typst reads a leading `'` as a smartquote and a lone `-` as an empty list
-// item. Both are turned back into the characters typed.
 #let parts-of(supplement) = {
   let parts = if supplement.has("children") { supplement.children } else { (supplement,) }
   parts.filter(p => not (p.has("text") and p.text == ""))
@@ -45,22 +41,31 @@
   (options, rest.join())
 }
 
-#let as-typed(supplement) = {
-  if supplement == none { return [] }
-  let parts = parts-of(supplement)
-  if parts.len() == 1 and parts.first().func() == list.item and parts.first().body in ([], [ ]) {
-    return [#"-"]
+// The bracket as it was typed, as far as it starts with plain text. Typst turns
+// a leading `'` into a smartquote and a lone `-` into an empty list item.
+#let typed-start(supplement) = {
+  let out = ""
+  for part in if supplement == none { () } else { parts-of(supplement) } {
+    if part.func() == smartquote and not part.at("double", default: true) {
+      out += "'"
+    } else if part.func() == list.item and part.body in ([], [ ]) {
+      out += "-"
+    } else if is-space(part) {
+      out += " "
+    } else if part.has("text") {
+      out += part.text
+    } else {
+      // Anything else ends what can be a form.
+      return out + "\u{0}"
+    }
   }
-  let at = if parts.len() > 0 and parts.first().has("text") and parts.first().text == "^" { 1 } else { 0 }
-  if parts.len() <= at or not is-quote(parts.at(at)) { return supplement }
-  parts.at(at) = [#"'"]
-  parts.join()
+  out
 }
 
 // The form written before quoted text: "" for none, or none when what is
 // there is not a form.
 #let form-before(before, own) = {
-  let (text, _) = syntax.flatten(as-typed(before), ())
+  let (text, _) = syntax.flatten(before, ())
   let text = text.trim()
   if text == "" { return "" }
   let found = text.match(regex("^(\\^?)\\s*([\\p{L}-]+)\\s*[:,]$"))
@@ -107,6 +112,11 @@
   let opts = options.join()
   let again(body) = cite(it.key, form: it.form, style: it.at("style", default: auto), supplement: body)
 
+  let gone = removed(typed-start(bare), own: forms.keys())
+  if gone != none {
+    panic("citeforge: `[" + gone.old + "]` was removed; write `[" + gone.new + "]` instead")
+  }
+
   let verbatim = quoted(bare, forms.keys())
   if verbatim != none {
     let (form, inside) = verbatim
@@ -115,7 +125,7 @@
     let prefix = if form != "" { form + ":" }
     return again([#opts#prefix#"{}, "#inside])
   }
-  let (text, atoms) = syntax.flatten(as-typed(bare), ())
+  let (text, atoms) = syntax.flatten(if bare == none { [] } else { bare }, ())
   let meant = interpret(text, own: forms.keys(), fields: field-names)
   if meant == none { return it }
   if meant.kind == "field" { return field-citation(it, meant.name, titles) }

@@ -76,7 +76,7 @@
   let root = csl.load-style(source)
   assert(
     root != none,
-    message: "citeforge: @key[" + name + "] needs the CSL file. Use `path(\"your-style.csl\")` or `custom-style(..)`.",
+    message: "citeforge: @key[" + name + "] needs the CSL file. Use `path(\"your-style.csl\")`.",
   )
   let citation = element("citation", children: (
     element("layout", attrs: (delimiter: "; "), children: (wanted-node(name, titles),)),

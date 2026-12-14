@@ -2,9 +2,9 @@ prefixes: Doe, J.1 | Doe, J.1 | Doe, J.’s1 | Doe, J.’s | Doe, J. | 1999 | Le
 custom: (see the whole of Doe, J., chapter two) | custom b
 spelled out: Doe, J.1 | Doe, J.’s1 | Doe, J.’s | Doe, J. | 1999 | 1 |1
 no colon: Doe, J.’s | 1999 | Doe, J. | Doe, J.1 | Doe, J.1 | Doe, J.’s1 | custom b | Doe, J. | 1999 | (see the whole of Doe, J., )
-dash: Doe, J. | Doe, J. | suppressed:1 |1
+suppressed:1 |1
 capital: Dijk, T. van, Vries, A. de & Berg, C.4 | Dijk, T. van, Vries, A. de & Berg, C.4 | Dijk, T. van, Vries, A. de & Berg, C.4 | Dijk, T. van, Vries, A. de & Berg, C.’s | Dijk, T. van, Vries, A. de & Berg,
-C. | Dijk, T. van, Vries, A. de & Berg, C. | Dijk, T. van, Vries, A. de & Berg, C.’s4 | Dijk, T. van, Vries, A. de & Berg, C.’s4 | Dijk, T. van, Vries, A. de & Berg, C.’s4 | Bell hooks | Bell hooks5 | Doe, J.1
+C. | Dijk, T. van, Vries, A. de & Berg, C.’s4 | Dijk, T. van, Vries, A. de & Berg, C.’s4 | Bell hooks | Bell hooks5 | Doe, J.1
 lowercase: Dijk, T. van, Vries, A. de & Berg, C.4 | Dijk, T. van, Vries, A. de & Berg, C.’s | Dijk, T. van, Vries, A. de & Berg, C. | Dijk, T. van, Vries, A. de & Berg, C.’s4 |4 | bell hooks
 untouched by it:1 |1
 titles: “A Very Long Title About Frogs and Their Ponds” | “Frog Ponds” | “Frog Ponds” | Frogs | Discourse
@@ -13,8 +13,8 @@ more: Reed | Oslo | 2 | Wet Books | 123 | 456 | Ann Roe | Bo Poe | Journal of Po
 missing and neighbours: [no journal] | “A Very Long Title About Frogs and Their Ponds”1
 quoted:1 | Doe, J.1 |1 | Doe, J.1
 quotes kept:1 |1 |1 |1 |1
-not forms:1 |1 |1 |1
-apostrophe: Doe, J.’s1 | Doe, J.’s1 | Doe, J.’s1 | Doe, J.’s1 | Lewis, D.’s2 | Doe, J.’s1 |1 | Doe, J.’s1,also 3
+not forms:1 |1 |1 |1 |1
+possessive: Doe, J.’s1 | Doe, J.’s1 | Lewis, D.’s2 | Doe, J.’s1 | Doe, J.’s1,also 3
 functions: 1 | 1 | Doe, J.’s1 | Lewis, D.’s | Doe, J.’s1 | Lewis, D.’s2
 german: Doe, J.1 | Lewis, D. | Doe, J.1
 swedish: Doe, J. | Lewis, D.
